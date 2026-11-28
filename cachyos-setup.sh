@@ -436,6 +436,29 @@ PYEOF
         print_warning "Claude Code settings not found, skipping"
     fi
 
+    # Backup the global Claude Code memory (cross-project "About Andreas"
+    # instructions) and the jotunheim repo's own project memory. Neither
+    # contains secrets - just preferences/hardware/project notes - but
+    # unlike this project's own memory above, nothing else was backing
+    # these up anywhere.
+    if [ -f ~/.claude/CLAUDE.md ]; then
+        print_info "Backing up global Claude Code memory (CLAUDE.md)..."
+        cp ~/.claude/CLAUDE.md "$BACKUP_DIR/claude-code/"
+        print_success "Global Claude Code memory backed up"
+    else
+        print_warning "Global Claude Code memory (~/.claude/CLAUDE.md) not found, skipping"
+    fi
+
+    JOTUNHEIM_MEMORY_DIR="$HOME/.claude/projects/-home-hugin-jotunheim/memory"
+    if [ -d "$JOTUNHEIM_MEMORY_DIR" ] && [ -n "$(ls -A "$JOTUNHEIM_MEMORY_DIR" 2>/dev/null)" ]; then
+        print_info "Backing up jotunheim project's Claude Code memory..."
+        mkdir -p "$BACKUP_DIR/claude-code/memory-jotunheim"
+        cp -r "$JOTUNHEIM_MEMORY_DIR"/. "$BACKUP_DIR/claude-code/memory-jotunheim/"
+        print_success "Jotunheim project Claude Code memory backed up"
+    else
+        print_warning "Jotunheim project Claude Code memory not found, skipping"
+    fi
+
     # Check whether a newer Razer Control Revived release has shipped -
     # this project fixes device-specific bugs frequently (we're currently
     # tracking one: GetBatteryHealthOptimizer crashes the entire status
@@ -1252,6 +1275,11 @@ forces a display re-sync, which shows up as the screen going dark and
 flashing for a moment, several times a day. Harmless to disable since
 VRR is already off in KDE for every output on this laptop anyway.
 
+Also enables nvidia-suspend/resume/hibernate.service - without them, an
+external display can come back broken after waking from sleep (confirmed:
+NVKMS memory allocation errors in the kernel log at the exact suspend/
+resume timestamps when these were left disabled).
+
 ⚠️  EnvyControl will manage /etc/X11/xorg.conf and related files.
     Do not manually edit these files after this step.
 
@@ -1315,6 +1343,16 @@ options nvidia NVreg_PreserveVideoMemoryAllocations=1
 options nvidia-modeset conceal_vrr_caps=1
 EOF
 
+    # Without these, the proprietary driver doesn't reliably save/restore
+    # VRAM-resident display state across suspend - confirmed live on this
+    # exact laptop: an external monitor connected through a sleep cycle
+    # came back broken, with repeated "[nvidia-drm] *ERROR* Failed to
+    # allocate NVKMS memory for GEM object" in the kernel log at both the
+    # suspend and resume timestamps. The units ship with the driver
+    # package already (nothing to create), just need enabling.
+    print_info "Enabling NVIDIA suspend/resume/hibernate services..."
+    sudo systemctl enable nvidia-suspend.service nvidia-resume.service nvidia-hibernate.service
+
     # Install the docked/mobile GPU mode toggle script and the
     # auto-detect monitor service that calls it
     print_info "Installing GPU mode toggle script and monitor service..."
@@ -1334,6 +1372,7 @@ EOF
         print_warning "EnvyControl setup incomplete - GPU mode was NOT changed, see errors above"
     fi
     print_info "G-SYNC negotiation retries disabled (prevents periodic screen flashing)"
+    print_info "NVIDIA suspend/resume/hibernate services enabled (prevents broken external display after sleep)"
     print_info "Auto-detect service running: unplugging/plugging the external monitor"
     print_info "  will now prompt you to switch GPU modes"
     print_info "Optional hotkey: System Settings > Shortcuts > Custom Shortcuts >"
