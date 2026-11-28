@@ -1,0 +1,3 @@
+- [Jotunheim hardware + flags](project_jotunheim_hardware.md) — verified specs 2026-10-16; WoL-after-power-loss, XMP 3200 mixed kits, BIOS 2017, NVIDIA 550 (Pascal ceiling), 840 CRC history.
+- [Norse naming, nick "Hugin"](user_norse_naming.md) — Andreas = "Hugin"; hosts Valhalla/Jotunheim/Heimdall; offer Norse names for new things.
+- [Git: push to work branch, not master](feedback_git_branches.md) — push freely to the task branch Andreas created; master only when asked.

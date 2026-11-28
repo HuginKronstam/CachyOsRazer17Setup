@@ -2,5 +2,7 @@
     "containers.containerClient": "com.microsoft.visualstudio.containers.docker",
     "containers.orchestratorClient": "com.microsoft.visualstudio.orchestrators.dockercompose",
     "git.autofetch": true,
-    "claudeCode.preferredLocation": "panel"
+    "claudeCode.preferredLocation": "panel",
+    "explorer.confirmDelete": false,
+    "claudeCode.hideOnboarding": true
 }

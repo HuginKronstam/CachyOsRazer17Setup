@@ -115,6 +115,7 @@ plugin=org.kde.plasma.volume
 
 [Containments][23][Applets][28][Applets][43][Configuration][General]
 migrated=true
+showVirtualDevices=true
 
 [Containments][23][Applets][28][Applets][45]
 immutability=1
@@ -134,6 +135,10 @@ plugin=org.kde.plasma.cameraindicator
 
 [Containments][23][Applets][28][Applets][61]
 immutability=1
+plugin=org.kde.plasma.dwellclicker
+
+[Containments][23][Applets][28][Applets][65]
+immutability=1
 plugin=org.kde.plasma.brightness
 
 [Containments][23][Applets][28][ConfigDialog]
@@ -141,9 +146,9 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][23][Applets][28][General]
-extraItems=org.kde.plasma.keyboardlayout,org.kde.plasma.mediacontroller,org.kde.plasma.volume,org.kde.plasma.bluetooth,org.kde.kdeconnect,org.kde.kscreen,org.kde.plasma.networkmanagement,org.kde.plasma.clipboard,org.kde.plasma.notifications,org.kde.plasma.keyboardindicator,org.kde.plasma.cameraindicator,org.kde.plasma.battery,org.kde.plasma.brightness
+extraItems=org.kde.plasma.keyboardlayout,org.kde.plasma.mediacontroller,org.kde.plasma.volume,org.kde.plasma.bluetooth,org.kde.kdeconnect,org.kde.kscreen,org.kde.plasma.networkmanagement,org.kde.plasma.clipboard,org.kde.plasma.notifications,org.kde.plasma.keyboardindicator,org.kde.plasma.cameraindicator,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.dwellclicker
 hiddenItems=org.kde.kdeconnect,org.kde.kscreen,org.kde.plasma.clipboard,org.kde.plasma.brightness
-knownItems=org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.keyboardlayout,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.notifications,org.kde.plasma.volume,org.kde.plasma.bluetooth,org.kde.kdeconnect,org.kde.plasma.keyboardindicator,org.kde.plasma.weather
+knownItems=org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.keyboardlayout,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.notifications,org.kde.plasma.volume,org.kde.plasma.bluetooth,org.kde.kdeconnect,org.kde.plasma.keyboardindicator,org.kde.plasma.weather,org.kde.plasma.dwellclicker
 shownItems=org.kde.plasma.networkmanagement
 
 [Containments][23][Applets][38]
@@ -217,9 +222,9 @@ PreviewImage=/usr/share/wallpapers/cachyos-wallpapers/north.png
 SlidePaths=/usr/share/wallpapers/
 
 [Containments][47]
-ItemGeometries-1920x1080=Applet-55:32,816,160,160,0;Applet-56:192,720,160,288,0;
-ItemGeometries-2560x1440=Applet-55:32,816,160,160,0;Applet-56:32,976,160,288,0;
-ItemGeometriesHorizontal=Applet-55:32,816,160,160,0;Applet-56:32,976,160,288,0;
+ItemGeometries-1920x1080=
+ItemGeometries-2560x1440=
+ItemGeometriesHorizontal=
 activityId=38c68bb3-0b5f-42b8-9aa0-fc9c9bd8b8eb
 formfactor=0
 immutability=1
@@ -228,81 +233,14 @@ location=0
 plugin=org.kde.plasma.folder
 wallpaperplugin=org.kde.image
 
-[Containments][47][Applets][55]
-immutability=1
-plugin=org.kde.plasma.systemmonitor
-
-[Containments][47][Applets][55][Configuration]
-CurrentPreset=org.kde.plasma.systemmonitor
-UserBackgroundHints=ShadowBackground
-
-[Containments][47][Applets][55][Configuration][Appearance]
-Title=CPU
-chartFace=local.piechart.thermal
-showTitle=false
-updateRateLimit=0
-
-[Containments][47][Applets][55][Configuration][ConfigDialog]
-DialogHeight=630
-DialogWidth=810
-
-[Containments][47][Applets][55][Configuration][SensorColors]
-cpu/all/averageTemperature=137,61,233
-cpu/all/usage=61,174,233
-
-[Containments][47][Applets][55][Configuration][Sensors]
-highPrioritySensorIds=["cpu/all/usage"]
-totalSensors=[]
-
-[Containments][47][Applets][55][Configuration][local.piechart.thermal][General]
-rangeAuto=false
-showLegend=false
-toAngle=120
-
-[Containments][47][Applets][55][Configuration][org.kde.ksysguard.piechart][General]
-rangeAuto=false
-showLegend=false
-
-[Containments][47][Applets][56]
-immutability=1
-plugin=org.kde.plasma.systemmonitor
-
-[Containments][47][Applets][56][Configuration]
-CurrentPreset=org.kde.plasma.systemmonitor
-UserBackgroundHints=ShadowBackground
-
-[Containments][47][Applets][56][Configuration][Appearance]
-Title=Memory
-chartFace=org.kde.ksysguard.barchart
-showTitle=false
-updateRateLimit=2000
-
-[Containments][47][Applets][56][Configuration][ConfigDialog]
-DialogHeight=630
-DialogWidth=810
-
-[Containments][47][Applets][56][Configuration][SensorColors]
-memory/physical/used=61,174,233
-
-[Containments][47][Applets][56][Configuration][Sensors]
-highPrioritySensorIds=["memory/physical/used"]
-totalSensors=["memory/physical/used","memory/physical/total"]
-
-[Containments][47][Applets][56][Configuration][org.kde.ksysguard.barchart][General]
-showLegend=false
-showYAxisLabels=false
-
-[Containments][47][Applets][56][Configuration][org.kde.ksysguard.piechart][General]
-showLegend=false
-
 [Containments][47][ConfigDialog]
 DialogHeight=630
 DialogWidth=810
 
 [Containments][47][General]
-changedPositions={"desktop:/BSG - Launcher.desktop":["1920x1080,2560x1440","0","19"],"desktop:/SPT - Launcher.desktop":["1920x1080,2560x1440","0","20"],"desktop:/SPT - Server.desktop":["1920x1080,2560x1440","0","21"],"desktop:/steam.desktop":["1920x1080,2560x1440","0","22"]}
+changedPositions={"desktop:/BSG - Launcher.desktop":["2560x1440,1920x1080","0","19"],"desktop:/SPT - Launcher.desktop":["2560x1440,1920x1080","0","20"],"desktop:/SPT - Server.desktop":["2560x1440,1920x1080","0","21"],"desktop:/steam.desktop":["2560x1440,1920x1080","0","0"]}
 lastResolution=2560x1440
-positions={"1920x1080":["6","17","desktop:/BSG - Launcher.desktop","0","16","desktop:/SPT - Launcher.desktop","5","10","desktop:/steam.desktop","5","12","desktop:/SPT - Server.desktop","5","11"],"2560x1440":["1","23","desktop:/SPT - Launcher.desktop","0","20","desktop:/BSG - Launcher.desktop","0","19","desktop:/SPT - Server.desktop","0","21","desktop:/steam.desktop","0","22"]}
+positions={"1920x1080":["1","3","desktop:/SPT - Launcher.desktop","5","10","desktop:/SPT - Server.desktop","5","11","desktop:/BSG - Launcher.desktop","0","16","desktop:/steam.desktop","0","0"],"2560x1440":["1","5","desktop:/SPT - Launcher.desktop","0","20","desktop:/SPT - Server.desktop","0","21","desktop:/steam.desktop","0","0","desktop:/BSG - Launcher.desktop","0","19"]}
 sortMode=-1
 
 [Containments][47][Wallpaper][org.kde.color][General]
@@ -313,9 +251,9 @@ Image=file:///home/hugin/.local/share/wallpapers/Tranquil Neon City Street.png
 SlidePaths=/usr/share/wallpapers/
 
 [Containments][48]
-ItemGeometries-1920x1080=Applet-57:1328,32,208,224,0;
-ItemGeometries-2560x1440=Applet-57:1328,32,208,224,0;
-ItemGeometriesHorizontal=Applet-57:1328,32,208,224,0;
+ItemGeometries-1920x1080=Applet-56:1296,688,160,288,0;Applet-57:1328,32,208,224,0;Applet-55:1680,800,160,160,0;
+ItemGeometries-2560x1440=Applet-55:0,0,160,112,0;Applet-56:0,112,160,112,0;Applet-57:1328,32,208,224,0;
+ItemGeometriesHorizontal=Applet-56:1296,688,160,288,0;Applet-57:1328,32,208,224,0;Applet-55:1680,800,160,160,0;
 activityId=38c68bb3-0b5f-42b8-9aa0-fc9c9bd8b8eb
 formfactor=0
 immutability=1
@@ -323,6 +261,73 @@ lastScreen=1
 location=0
 plugin=org.kde.plasma.folder
 wallpaperplugin=org.kde.image
+
+[Containments][48][Applets][55]
+immutability=1
+plugin=org.kde.plasma.systemmonitor
+
+[Containments][48][Applets][55][Configuration]
+CurrentPreset=org.kde.plasma.systemmonitor
+UserBackgroundHints=ShadowBackground
+
+[Containments][48][Applets][55][Configuration][Appearance]
+Title=CPU
+chartFace=local.piechart.thermal
+showTitle=false
+updateRateLimit=0
+
+[Containments][48][Applets][55][Configuration][ConfigDialog]
+DialogHeight=630
+DialogWidth=810
+
+[Containments][48][Applets][55][Configuration][SensorColors]
+cpu/all/averageTemperature=137,61,233
+cpu/all/usage=61,174,233
+
+[Containments][48][Applets][55][Configuration][Sensors]
+highPrioritySensorIds=["cpu/all/usage"]
+totalSensors=[]
+
+[Containments][48][Applets][55][Configuration][local.piechart.thermal][General]
+rangeAuto=false
+showLegend=false
+toAngle=120
+
+[Containments][48][Applets][55][Configuration][org.kde.ksysguard.piechart][General]
+rangeAuto=false
+showLegend=false
+
+[Containments][48][Applets][56]
+immutability=1
+plugin=org.kde.plasma.systemmonitor
+
+[Containments][48][Applets][56][Configuration]
+CurrentPreset=org.kde.plasma.systemmonitor
+UserBackgroundHints=ShadowBackground
+
+[Containments][48][Applets][56][Configuration][Appearance]
+Title=Memory
+chartFace=org.kde.ksysguard.barchart
+showTitle=false
+updateRateLimit=2000
+
+[Containments][48][Applets][56][Configuration][ConfigDialog]
+DialogHeight=630
+DialogWidth=810
+
+[Containments][48][Applets][56][Configuration][SensorColors]
+memory/physical/used=61,174,233
+
+[Containments][48][Applets][56][Configuration][Sensors]
+highPrioritySensorIds=["memory/physical/used"]
+totalSensors=["memory/physical/used","memory/physical/total"]
+
+[Containments][48][Applets][56][Configuration][org.kde.ksysguard.barchart][General]
+showLegend=false
+showYAxisLabels=false
+
+[Containments][48][Applets][56][Configuration][org.kde.ksysguard.piechart][General]
+showLegend=false
 
 [Containments][48][Applets][57]
 immutability=1
@@ -368,6 +373,15 @@ FillMode=1
 Image=file:///home/hugin/.local/share/wallpapers/cyberpunk-anime-girl-and-cyberpunk-city-vk-1920x1080.jpg
 SlidePaths=/usr/share/wallpapers/
 
+[Containments][64]
+activityId=38c68bb3-0b5f-42b8-9aa0-fc9c9bd8b8eb
+formfactor=0
+immutability=1
+lastScreen=2
+location=0
+plugin=org.kde.plasma.folder
+wallpaperplugin=org.kde.image
+
 [ScreenMapping]
 itemsOnDisabledScreens=
-screenMapping=desktop:/SPT - Server.desktop,0,38c68bb3-0b5f-42b8-9aa0-fc9c9bd8b8eb,desktop:/steam.desktop,0,0c74d41f-52a7-4153-be94-35963d39defb,desktop:/steam.desktop,0,38c68bb3-0b5f-42b8-9aa0-fc9c9bd8b8eb,desktop:/antigravity.desktop,0,7f92cf8a-6ffd-4984-a5b7-f5dca3027036,desktop:/steam.desktop,0,7f92cf8a-6ffd-4984-a5b7-f5dca3027036,desktop:/BSG - Launcher.desktop,0,38c68bb3-0b5f-42b8-9aa0-fc9c9bd8b8eb,desktop:/SPT - Launcher.desktop,0,38c68bb3-0b5f-42b8-9aa0-fc9c9bd8b8eb
+screenMapping=desktop:/steam.desktop,0,38c68bb3-0b5f-42b8-9aa0-fc9c9bd8b8eb,desktop:/steam.desktop,0,7f92cf8a-6ffd-4984-a5b7-f5dca3027036,desktop:/steam.desktop,0,0c74d41f-52a7-4153-be94-35963d39defb,desktop:/antigravity.desktop,0,7f92cf8a-6ffd-4984-a5b7-f5dca3027036

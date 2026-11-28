@@ -1,2 +1,9 @@
 - [Shell is fish, not bash](shell_fish_not_bash.md) — commands for the user to paste must be fish-safe: no heredocs, no `\` continuation; prefer script files or single-line `echo | sudo tee`.
 - [KWin Global Menu never works for Electron apps](kwin_appmenu_electron_limitation.md) — confirmed system limitation (Vivaldi/VS Code/Discord), not a truely-maximized bug.
+- [Razer17: battery removed, CPU thermally limited](project_razer17_thermals_no_battery.md) — die-to-heatsink issue (fans don't help); don't suggest raising power limits/overclock.
+- [Dock (WD19S) drops + GPU capped at 40 W](project_dock_wd19s_drops_and_gpu_cap.md) — suspected power-budget issue since battery removal; pending: is the Razer brick plugged in?
+- [razer-cli + no-root telemetry recipes](reference_razer_cli_and_telemetry.md) — fan/power commands (restore `fan ac 0`), RAPL/throttle/nvidia-smi reads, sudo needs password.
+- [Starsector local patches to re-check after updates](project_starsector_local_patches.md) — shader fix, planet_search tags, AoTD ToT settings alias; launch via prime-run.
+- [Steam dGPU wrapper (~/.local/bin/steam)](project_steam_dgpu_wrapper.md) — fixes Steam shader processing on the Intel iGPU when launched via game shortcuts; how to verify.
+- [Never rewrite Starsector CSVs with utf-8-sig](feedback_starsector_csv_no_bom.md) — BOM caused FATAL JSONObject["name"] crash; use Edit/byte-preserving writes.
+- [Home server Jotunheim](project_homeserver_jotunheim.md) — Debian game/AI server at 192.168.1.20 (static); source of truth is now ~/jotunheim repo: SSH key, WoL setup, plan phases & open items.

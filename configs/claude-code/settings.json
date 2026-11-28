@@ -79,7 +79,32 @@
       "Bash(qmlformat --help)",
       "Bash(qmlformat /home/hugin/.local/share/plasma/plasmoids/HuginWB/contents/ui/main.qml > /tmp/formatted_main.qml 2>/tmp/formatted_err.txt *)",
       "Bash(qmlformat /tmp/bisect1.qml)",
-      "Bash(echo \"exit: $?  lines: $\\(wc -l < /tmp/b1out.txt\\)\")"
+      "Bash(echo \"exit: $?  lines: $\\(wc -l < /tmp/b1out.txt\\)\")",
+      "Read(//home/hugin/Downloads/starsector/starsector/mods/Industrial.Evolution-4.1.b/**)",
+      "Bash(unzip -l jars/IndEvo.jar)",
+      "Bash(awk '{print $4}')",
+      "Bash(grep \"\\\\.class$\")",
+      "Read(//home/hugin/Downloads/starsector/starsector/mods/Nexerelin-0.12.2c/**)",
+      "Bash(unzip -l jars/ExerelinCore.jar)",
+      "Bash(cd /home/hugin/Downloads/starsector/starsector/ && find data -iname \"*search*\" 2>/dev/null *)",
+      "Read(//home/hugin/Downloads/starsector/starsector/**)",
+      "Bash(awk '{print NR, $1}' starsector.log)",
+      "Bash(awk '{if \\($2+0 < prev-1000\\) print \"RESET at line\", $1, \"ts\", $2, \"\\(prev\", prev\"\\)\"; prev=$2+0}')",
+      "Bash(journalctl --since \"2026-09-17 12:55:00\" --until \"2026-09-17 13:10:00\")",
+      "Bash(dmesg -T)",
+      "Bash(journalctl --disk-usage)",
+      "Bash(coredumpctl list *)",
+      "Bash(journalctl --since \"2026-09-17 12:58:00\" --until \"2026-09-17 13:06:00\" -n 100)",
+      "Bash(sed 's/\\\\^M\\\\$$//')",
+      "Bash(cd \"/home/hugin/Downloads/starsector/starsector/mods/AoTD- Vaults of Knowledge-5.0.5/data/campaign\" && head -1 market_conditions.csv *)",
+      "Read(//home/hugin/**)",
+      "Bash(xxd market_conditions.csv)",
+      "Bash(xxd data/campaign/market_conditions.csv)",
+      "Bash(pacman -Q uxplay)",
+      "Bash(ping -c1 -W1 192.168.1.20)",
+      "Bash(sed -i 's|router WAN IP only obtainable via ISP support \\(open Mondays\\)|router WAN IP only obtainable via ISP support \\(was closed over the weekend of 2026-10-03; normal weekday hours\\)|' project_homeserver_jotunheim.md)",
+      "Bash(sed -i 's|^Related: \\\\[\\\\[shell-fish-not-bash\\\\]\\\\]|**Source of truth since 2026-10-16: the repo /home/hugin/jotunheim \\(GitHub HuginKronstam/jotunheim\\).** Commit server changes there. This note is a pointer and summary only.\\\\n\\\\nRelated: [[shell-fish-not-bash]]|' project_homeserver_jotunheim.md)",
+      "Bash(sed -i 's|\\(project_homeserver_jotunheim.md\\) — Debian game/AI server at 192.168.1.20 \\(static\\)|\\(project_homeserver_jotunheim.md\\) — Debian game/AI server at 192.168.1.20 \\(static\\); source of truth is now ~/jotunheim repo|' MEMORY.md)"
     ],
     "additionalDirectories": [
       "/home/hugin/.local/share/scripts/widgets",
@@ -93,6 +118,8 @@
       "/tmp"
     ]
   },
+  "effortLevel": "xhigh",
+  "tui": "fullscreen",
   "theme": "dark-daltonized",
-  "effortLevel": "xhigh"
+  "model": "opus"
 }
